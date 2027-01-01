@@ -71,11 +71,11 @@ class ScoreboardTest extends TestCase
         $user = User::factory()->create();
         $token = $user->createToken('tes')->plainTextToken;
 
+        $this->getJson('/api/v1/modules')->assertUnauthorized();
+
         $this->withToken($token)->getJson('/api/v1/modules')
             ->assertOk()
             ->assertJsonPath('0.slug', 'sql-injection')
             ->assertJsonPath('0.completed', false);
-
-        $this->getJson('/api/v1/modules')->assertUnauthorized();
     }
 }
