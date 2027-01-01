@@ -9,16 +9,16 @@
 di dalam komentar ikut dirender browser setiap pengunjung. Karena komentar
 tersimpan di database, serangan ini menyerang semua yang membuka halaman,
 bukan hanya penulisnya.</p>
-<pre>&lt;!-- RENTAN: jangan ditiru di aplikasi nyata --&gt;
-{!! $comment-&gt;body !!}</pre>
+<pre>@verbatim&lt;!-- RENTAN: jangan ditiru di aplikasi nyata --&gt;
+{!! $comment->body !!}@endverbatim</pre>
 </div>
 
 <div class="card">
 <h3>Cara memperbaiki</h3>
 <p>Escape output secara bawaan. Di Blade, kurung kurawal ganda sudah meng-escape
 HTML menjadi entitas, sehingga tag tampil sebagai teks dan tidak dijalankan.</p>
-<pre>&lt;!-- AMAN: output ter-escape --&gt;
-{{ $comment-&gt;body }}</pre>
+<pre>@verbatim&lt;!-- AMAN: output ter-escape --&gt;
+{{ $comment->body }}@endverbatim</pre>
 <p class="muted">Kalau aplikasi memang harus menerima HTML kaya, saring dengan
 pustaka sanitizer yang terawat seperti HTMLPurifier dan pakai daftar izin tag,
 jangan membuat penyaring sendiri dengan regex. Header Content-Security-Policy
