@@ -1,58 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gaiden Cyber Lab
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Lab keamanan web untuk belajar cyber security sisi offensive dan defensive
+dalam satu tempat. Tiap modul punya versi rentan untuk dicoba diserang,
+versi aman untuk dibandingkan, dan halaman perbaikan yang menjelaskan kode
+rentan lawan kode aman. Peserta yang menyelesaikan modul dapat poin dan
+masuk scoreboard.
 
-## About Laravel
+Proyek ini bagian dari Fase 3 program GitHub saya, dibangun dari nol dengan
+Laravel 13, Filament 5, dan Sanctum. Struktur modulnya mengikuti pola lab
+terbuka yang sudah dikenal luas seperti DVWA dan OWASP Juice Shop, tanpa
+menyalin kode mereka.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Peringatan keras
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini **sengaja dibuat rentan** untuk latihan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Jalankan hanya di localhost atau jaringan terisolasi milikmu sendiri.
+- Jangan pernah deploy ke internet atau hosting publik.
+- Jangan arahkan serangan, payload, atau scanner ke sistem orang lain.
+- Semua data di lab ini data dummy, bukan data pengguna asli.
 
-## Learning Laravel
+Kalau kamu menemukan lab ini terpasang di server publik, itu kesalahan
+konfigurasi pemiliknya, bukan undangan untuk menyerang.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Modul yang sudah ada
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Modul | Kategori OWASP | Poin | Isi |
+|---|---|---|---|
+| SQL Injection pada pencarian produk | A03:2025 Injection | 100 | Bypass filter produk publik lewat query mentah, lalu perbaikan dengan parameter binding |
+| Stored XSS pada buku tamu | A03:2025 Injection | 100 | Komentar HTML mentah yang tersimpan, lalu perbaikan dengan escaping output |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Modul berikutnya mengikuti OWASP Top 10 2025, daftarnya ada di issue repo ini.
 
-## Agentic Development
+## Cara menjalankan di lokal
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Butuh PHP 8.3 dan Composer.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Bind ke 127.0.0.1 itu wajib, supaya lab tidak bisa diakses dari jaringan lain.
+Buka http://127.0.0.1:8000 di browser.
 
-## Contributing
+Akun demo lokal dari seeder:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Peserta: peserta@lab.local / password
+- Admin panel Filament di /admin: admin@lab.local / password
 
-## Code of Conduct
+Ganti kata sandi demo kalau mesinmu dipakai orang lain. Seeder menolak jalan
+di environment production.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Cek konfigurasi
 
-## Security Vulnerabilities
+```bash
+php artisan lab:cek-konfigurasi
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Perintah ini memeriksa konfigurasi keamanan dasar aplikasi ini sendiri,
+misalnya APP_ENV, APP_DEBUG, dan flag cookie sesi. Ia tidak menyentuh
+host lain.
 
-## License
+## Tes
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan test
+```
+
+Tes membuktikan tiga hal: versi rentan memang bisa dieksploitasi di lab,
+versi aman menolak payload yang sama, dan poin scoreboard hanya diberikan
+satu kali per modul.
+
+## API
+
+API v1 memakai token Sanctum dan hanya membaca progres peserta sendiri:
+
+- `GET /api/v1/me` profil dan total poin
+- `GET /api/v1/modules` daftar modul dan status selesai
+
+Tidak ada endpoint untuk memindai atau menyerang host mana pun, dan memang
+tidak akan ada.
+
+## Struktur singkat
+
+- `app/Http/Controllers/Lab/` controller modul, kode rentan ditandai jelas
+- `resources/views/lab/` tampilan modul dan halaman perbaikan
+- `database/seeders/` peran, akun demo, modul, data dummy
+- `tests/Feature/` tes jalur rentan, aman, scoreboard, dan header
+
+## Lisensi
+
+MIT. Pakai untuk belajar, dan pakai dengan bertanggung jawab.
