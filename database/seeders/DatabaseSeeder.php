@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
     {
         if (app()->environment('production')) {
             $this->command?->warn('Seeder demo ditolak di production. Lab ini hanya untuk localhost.');
+
             return;
         }
 

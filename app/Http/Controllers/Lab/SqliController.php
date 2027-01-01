@@ -25,7 +25,7 @@ class SqliController extends Controller
 
         if ($keyword !== '') {
             // SENGAJA RENTAN (lab): input digabung langsung ke query.
-            $sql = "SELECT id, name, category, price, is_public FROM lab_products "
+            $sql = 'SELECT id, name, category, price, is_public FROM lab_products '
                 ."WHERE is_public = 1 AND name LIKE '%{$keyword}%' ORDER BY id";
             try {
                 $products = DB::select($sql);

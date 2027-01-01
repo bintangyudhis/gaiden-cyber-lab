@@ -2,9 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Models\LabModule;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<\App\Models\LabModule> */
+/** @extends Factory<LabModule> */
 class LabModuleFactory extends Factory
 {
     public function definition(): array
