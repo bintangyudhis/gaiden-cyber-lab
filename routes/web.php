@@ -1,7 +1,44 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Lab\SqliController;
+use App\Http\Controllers\Lab\XssController;
+use App\Http\Controllers\ModuleController;
+use App\Http\Controllers\ScoreboardController;
+use App\Models\LabModule;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('welcome', [
+        'modules' => LabModule::where('is_active', true)->orderBy('id')->get(),
+    ]);
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister']);
+    Route::post('/register', [AuthController::class, 'register']);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/dashboard', DashboardController::class);
+    Route::get('/scoreboard', ScoreboardController::class);
+
+    // Route lab terisolasi: hanya peserta yang sudah masuk, data dummy,
+    // dan hanya untuk dijalankan di localhost.
+    Route::prefix('lab')->group(function () {
+        Route::get('/sql-injection', [SqliController::class, 'vulnerable']);
+        Route::get('/sql-injection/aman', [SqliController::class, 'safe']);
+        Route::get('/sql-injection/perbaikan', [SqliController::class, 'fix']);
+
+        Route::get('/stored-xss', [XssController::class, 'vulnerable']);
+        Route::get('/stored-xss/aman', [XssController::class, 'safe']);
+        Route::get('/stored-xss/perbaikan', [XssController::class, 'fix']);
+        Route::post('/stored-xss/komentar', [XssController::class, 'store']);
+
+        Route::post('/{slug}/selesai', [ModuleController::class, 'complete']);
+    });
 });
