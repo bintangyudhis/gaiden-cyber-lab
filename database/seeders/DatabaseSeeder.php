@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\LabComment;
+use App\Models\LabInvoice;
 use App\Models\LabModule;
 use App\Models\LabProduct;
 use App\Models\User;
@@ -65,6 +66,35 @@ class DatabaseSeeder extends Seeder
         foreach ($products as [$name, $category, $price, $public]) {
             LabProduct::updateOrCreate(['name' => $name], [
                 'category' => $category, 'price' => $price, 'is_public' => $public,
+            ]);
+        }
+
+        LabModule::updateOrCreate(['slug' => 'idor'], [
+            'title' => 'Broken Access Control dan IDOR pada faktur',
+            'owasp_category' => 'A01:2025 Broken Access Control',
+            'difficulty' => 'mudah',
+            'points' => 100,
+            'description' => 'Detail faktur versi rentan hanya memakai id di URL tanpa memeriksa pemiliknya. Ganti angka id dan baca faktur peserta lain, lalu bandingkan dengan versi aman yang memakai policy kepemilikan.',
+            'is_active' => true,
+        ]);
+
+        // Peserta kedua sebagai pemilik faktur yang jadi sasaran IDOR.
+        $korban = User::updateOrCreate(
+            ['email' => 'korban@lab.local'],
+            ['name' => 'Peserta Lain', 'password' => Hash::make('password')],
+        );
+        $korban->syncRoles(['peserta']);
+
+        $invoices = [
+            [$peserta, 'INV-LAB-1001', 'Kopi Arabika 200g', 85000, 'Faktur demo milikmu.'],
+            [$peserta, 'INV-LAB-1002', 'Teh Melati 100g', 32000, 'Faktur demo milikmu.'],
+            [$korban, 'INV-LAB-2001', 'Beras Premium 5kg', 72000, 'Catatan pribadi peserta lain, jangan sampai terbaca orang.'],
+            [$korban, 'INV-LAB-2002', 'Minyak Goreng 2L', 41000, 'Alamat kirim dummy peserta lain.'],
+        ];
+        foreach ($invoices as [$owner, $number, $item, $amount, $note]) {
+            LabInvoice::updateOrCreate(['number' => $number], [
+                'user_id' => $owner->id, 'item' => $item,
+                'amount' => $amount, 'status' => 'lunas', 'note' => $note,
             ]);
         }
 
