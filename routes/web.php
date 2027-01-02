@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Lab\IdorController;
 use App\Http\Controllers\Lab\SqliController;
 use App\Http\Controllers\Lab\XssController;
 use App\Http\Controllers\ModuleController;
@@ -38,6 +39,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/stored-xss/aman', [XssController::class, 'safe']);
         Route::get('/stored-xss/perbaikan', [XssController::class, 'fix']);
         Route::post('/stored-xss/komentar', [XssController::class, 'store']);
+
+        Route::get('/idor', [IdorController::class, 'vulnerable']);
+        Route::get('/idor/faktur/{id}', [IdorController::class, 'vulnerableShow'])->whereNumber('id');
+        Route::get('/idor/aman', [IdorController::class, 'safe']);
+        Route::get('/idor/aman/faktur/{id}', [IdorController::class, 'safeShow'])->whereNumber('id');
+        Route::get('/idor/perbaikan', [IdorController::class, 'fix']);
 
         Route::post('/{slug}/selesai', [ModuleController::class, 'complete']);
     });
