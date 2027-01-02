@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('content')
 <h1>Modul latihan</h1>
-<p class="muted">Total poinmu: <strong>{{ $totalPoints }}</strong></p>
+<p class="muted">Total poinmu: <strong>{{ $totalPoints }}</strong> dari {{ $maxPoints }} poin.
+Modul selesai: <strong>{{ $doneCount }}</strong> dari {{ $totalModules }} modul.</p>
+<div class="progress" role="progressbar" aria-valuenow="{{ $doneCount }}" aria-valuemin="0" aria-valuemax="{{ $totalModules }}">
+  <div style="width: {{ $totalModules > 0 ? round($doneCount / $totalModules * 100) : 0 }}%"></div>
+</div>
 <div class="grid">
 @foreach($modules as $module)
   <div class="card">
