@@ -29,6 +29,7 @@ konfigurasi pemiliknya, bukan undangan untuk menyerang.
 |---|---|---|---|
 | SQL Injection pada pencarian produk | A03:2025 Injection | 100 | Bypass filter produk publik lewat query mentah, lalu perbaikan dengan parameter binding |
 | Stored XSS pada buku tamu | A03:2025 Injection | 100 | Komentar HTML mentah yang tersimpan, lalu perbaikan dengan escaping output |
+| Broken Access Control dan IDOR pada faktur | A01:2025 Broken Access Control | 100 | Ganti id faktur di URL untuk membaca faktur peserta lain, lalu perbaikan dengan policy kepemilikan |
 
 Modul berikutnya mengikuti OWASP Top 10 2025, daftarnya ada di issue repo ini.
 
