@@ -17,6 +17,9 @@ class DashboardController extends Controller
             'modules' => $modules,
             'doneIds' => $doneIds,
             'totalPoints' => $request->user()->totalPoints(),
+            'doneCount' => count(array_intersect($doneIds, $modules->pluck('id')->all())),
+            'totalModules' => $modules->count(),
+            'maxPoints' => (int) $modules->sum('points'),
         ]);
     }
 }
