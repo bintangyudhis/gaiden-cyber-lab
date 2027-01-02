@@ -15,3 +15,8 @@ button.ghost,.btn.ghost{background:transparent;color:var(--accent);border:1px so
 pre{background:#0e1528;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+
+.progress{height:10px;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0 20px;background:#0e1528}
+.progress>div{height:100%;background:var(--good)}
+code{background:#0e1528;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+@media(max-width:640px){table{display:block;overflow-x:auto}}
