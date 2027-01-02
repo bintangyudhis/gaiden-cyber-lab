@@ -30,6 +30,7 @@ konfigurasi pemiliknya, bukan undangan untuk menyerang.
 | SQL Injection pada pencarian produk | A03:2025 Injection | 100 | Bypass filter produk publik lewat query mentah, lalu perbaikan dengan parameter binding |
 | Stored XSS pada buku tamu | A03:2025 Injection | 100 | Komentar HTML mentah yang tersimpan, lalu perbaikan dengan escaping output |
 | Broken Access Control dan IDOR pada faktur | A01:2025 Broken Access Control | 100 | Ganti id faktur di URL untuk membaca faktur peserta lain, lalu perbaikan dengan policy kepemilikan |
+| SSRF ke layanan tiruan lokal | A10:2025 Server-Side Request Forgery | 150 | Pratinjau URL mengambil layanan internal tiruan, lalu perbaikan dengan daftar izin host dan path |
 
 Modul berikutnya mengikuti OWASP Top 10 2025, daftarnya ada di issue repo ini.
 
@@ -51,6 +52,7 @@ Buka http://127.0.0.1:8000 di browser.
 Akun demo lokal dari seeder:
 
 - Peserta: peserta@lab.local / password
+- Peserta lain (sasaran modul IDOR): korban@lab.local / password
 - Admin panel Filament di /admin: admin@lab.local / password
 
 Ganti kata sandi demo kalau mesinmu dipakai orang lain. Seeder menolak jalan
