@@ -40,6 +40,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(ModuleCompletion::class);
     }
 
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(LabInvoice::class);
+    }
+
     public function totalPoints(): int
     {
         return (int) $this->completions()->sum('points_awarded');
