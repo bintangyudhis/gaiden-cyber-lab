@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Lab\IdorController;
 use App\Http\Controllers\Lab\SqliController;
+use App\Http\Controllers\Lab\SsrfController;
 use App\Http\Controllers\Lab\XssController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\ScoreboardController;
@@ -22,6 +23,11 @@ Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister']);
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 });
+
+// Layanan internal tiruan untuk modul SSRF. Isinya dummy dan tidak
+// ditautkan dari halaman mana pun, meniru layanan yang hanya boleh
+// dijangkau dari dalam server sendiri.
+Route::get('/internal/layanan', [SsrfController::class, 'internal']);
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -45,6 +51,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/idor/aman', [IdorController::class, 'safe']);
         Route::get('/idor/aman/faktur/{id}', [IdorController::class, 'safeShow'])->whereNumber('id');
         Route::get('/idor/perbaikan', [IdorController::class, 'fix']);
+
+        Route::get('/ssrf-lokal', [SsrfController::class, 'vulnerable']);
+        Route::post('/ssrf-lokal/ambil', [SsrfController::class, 'fetchVulnerable']);
+        Route::get('/ssrf-lokal/aman', [SsrfController::class, 'safe']);
+        Route::post('/ssrf-lokal/aman/ambil', [SsrfController::class, 'fetchSafe']);
+        Route::get('/ssrf-lokal/perbaikan', [SsrfController::class, 'fix']);
+        Route::get('/ssrf-lokal/publik/info', [SsrfController::class, 'publicInfo']);
 
         Route::post('/{slug}/selesai', [ModuleController::class, 'complete']);
     });
