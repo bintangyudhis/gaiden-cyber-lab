@@ -27,6 +27,8 @@ class CekKonfigurasiLab extends Command
                 'Cookie sesi tidak boleh dibaca JavaScript.'],
             ['Session cookie same_site terisi', filled(config('session.same_site')),
                 'SameSite membantu menahan CSRF.'],
+            ['APP_URL menunjuk localhost', in_array(parse_url((string) config('app.url'), PHP_URL_HOST), ['127.0.0.1', 'localhost', '::1'], true),
+                'Lab sengaja rentan, APP_URL harus localhost, bukan domain publik.'],
         ];
 
         $failed = 0;
