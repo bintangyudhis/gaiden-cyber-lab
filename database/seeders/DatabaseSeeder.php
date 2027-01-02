@@ -78,6 +78,15 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
+        LabModule::updateOrCreate(['slug' => 'ssrf-lokal'], [
+            'title' => 'SSRF ke layanan tiruan lokal',
+            'owasp_category' => 'A10:2025 Server-Side Request Forgery',
+            'difficulty' => 'sedang',
+            'points' => 150,
+            'description' => 'Fitur pratinjau URL versi rentan mengambil alamat localhost apa pun dari sisi server, termasuk layanan internal tiruan. Versi aman membatasi path ke area publik lab dengan daftar izin.',
+            'is_active' => true,
+        ]);
+
         // Peserta kedua sebagai pemilik faktur yang jadi sasaran IDOR.
         $korban = User::updateOrCreate(
             ['email' => 'korban@lab.local'],
